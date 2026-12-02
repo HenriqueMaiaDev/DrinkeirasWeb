@@ -576,39 +576,7 @@ document.addEventListener("DOMContentLoaded", () => {
   aoRolar();
 
   /* =========================================
-     13. RESPINGO NEON AO CLICAR
-  ========================================= */
-  if (!reduzirMovimento) {
-    document.addEventListener("click", (e) => {
-      if (e.detail === 0) return; // clique feito pelo teclado (Enter): sem respingo
-
-      for (let i = 0; i < 10; i++) {
-        const gota = document.createElement("span");
-        gota.className = "respingo";
-        gota.style.left = `${e.clientX}px`;
-        gota.style.top = `${e.clientY}px`;
-        gota.style.background = CORES_NEON[i % 3];
-        document.body.appendChild(gota);
-
-        const angulo = aleatorio(0, Math.PI * 2);
-        const distancia = aleatorio(25, 70);
-        const dx = Math.cos(angulo) * distancia;
-        const dy = Math.sin(angulo) * distancia;
-
-        gota.animate([
-          { transform: "translate(-50%, -50%) scale(1)", opacity: 1 },
-          { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.8)`, opacity: 1, offset: 0.6 },
-          { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy + 25}px)) scale(0)`, opacity: 0 } // "gravidade"
-        ], {
-          duration: aleatorio(500, 800),
-          easing: "cubic-bezier(.2,.8,.3,1)"
-        }).onfinish = () => gota.remove();
-      }
-    });
-  }
-
-  /* =========================================
-     14. EASTER EGG: MODO FESTA 🎉
+     14. EASTER EGG: MODO FESTA
      Clique 5 vezes seguidas na logo do topo
      (ou no nome "Drinkeiras" do rodapé).
   ========================================= */
@@ -631,7 +599,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const aviso = document.createElement("div");
     aviso.className = "festa-aviso";
     aviso.setAttribute("role", "status");
-    aviso.textContent = "🎉 MODO FESTA ATIVADO 🎉";
+    aviso.textContent = "MODO FESTA ATIVADO";
     document.body.appendChild(aviso);
 
     soltarConfete(160);

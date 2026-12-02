@@ -1513,17 +1513,6 @@ p {
   50% { opacity: 0; }
 }
 
-/* ---------- Respingo ao clicar ---------- */
-.respingo {
-  position: fixed;
-  z-index: 99997;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  pointer-events: none;
-  box-shadow: 0 0 8px currentColor;
-}
-
 /* ---------- Confete ---------- */
 .confete {
   position: fixed;
