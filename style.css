@@ -78,6 +78,17 @@ body {
   overflow-x: hidden;
 }
 
+/* Esconde a barra de rolagem (a rolagem continua funcionando) */
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
 /* =========================================
    2. PADRÃO NEON UNIFICADO
 ========================================= */
